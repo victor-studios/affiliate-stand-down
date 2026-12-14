@@ -1,0 +1,61 @@
+{
+  "name": "@victor-studios/affiliate-stand-down",
+  "version": "0.1.0",
+  "description": "Detect whether a shopper already arrived through another affiliate, cashback or coupon site, so your extension stands down instead of overwriting their click.",
+  "license": "MIT",
+  "author": "Victor Studios (https://github.com/victor-studios)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/victor-studios/affiliate-stand-down.git"
+  },
+  "bugs": {
+    "url": "https://github.com/victor-studios/affiliate-stand-down/issues"
+  },
+  "homepage": "https://github.com/victor-studios/affiliate-stand-down#readme",
+  "keywords": [
+    "affiliate",
+    "stand-down",
+    "browser-extension",
+    "coupon",
+    "cashback",
+    "attribution",
+    "click-id",
+    "compliance"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./networks.json": "./data/networks.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "data",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "data": "node scripts/build-data.mjs",
+    "data:check": "node scripts/build-data.mjs --check",
+    "lint": "biome check . && npm run data:check",
+    "format": "biome check --write .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}
