@@ -1,5 +1,7 @@
 # affiliate-stand-down
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/victor-studios/affiliate-stand-down/badge)](https://scorecard.dev/viewer/?uri=github.com/victor-studios/affiliate-stand-down)
+
 Detect whether a shopper already arrived through another affiliate, cashback or coupon site, so your browser extension **stands down** instead of overwriting their click.
 
 - Recognises 16 click-ID parameters and 23 redirect/site domains from the large affiliate networks (Impact, CJ, Rakuten, Awin, ShareASale, Partnerize and more) and from well-known cashback and coupon services.
@@ -167,4 +169,4 @@ Bug reports, new networks and corrections are welcome. Start with [CONTRIBUTING.
 
 [MIT](LICENSE) © Victor Studios
 
-Built by [Victor Studios](https://vstd.io).
+Built by [Victor Studios](https://github.com/victor-studios). Documentation: [victor-studios.github.io/open-source](https://victor-studios.github.io/open-source/packages/affiliate-stand-down).
