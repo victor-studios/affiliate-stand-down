@@ -14,7 +14,8 @@ export interface StoreEntry {
  */
 export class StoreIndex {
   private readonly byDomain = new Map<string, string>();
-  private readonly byBrand = new Map<string, string[]>();
+  /** Brand → (registered domain → store key), so a domain that changes owner leaves no stale key behind. */
+  private readonly byBrand = new Map<string, Map<string, string>>();
 
   constructor(entries: Iterable<StoreEntry> = []) {
     for (const { key, domains } of entries) {
@@ -29,9 +30,9 @@ export class StoreIndex {
     this.byDomain.set(host, key);
     const brand = registrableBrand(host);
     if (!brand) return;
-    const list = this.byBrand.get(brand) ?? [];
-    if (!list.includes(key)) list.push(key);
-    this.byBrand.set(brand, list);
+    const domains = this.byBrand.get(brand) ?? new Map<string, string>();
+    domains.set(host, key);
+    this.byBrand.set(brand, domains);
   }
 
   /**
@@ -55,7 +56,7 @@ export class StoreIndex {
     const host = normalizeHost(url);
     if (!host) return [];
     const brand = registrableBrand(host);
-    return brand ? [...(this.byBrand.get(brand) ?? [])] : [];
+    return brand ? [...new Set(this.byBrand.get(brand)?.values())] : [];
   }
 
   private exactMatch(url: string): string | null {

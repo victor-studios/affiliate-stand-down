@@ -13,9 +13,12 @@ export interface DetectorOptions {
   networks?: readonly NetworkEntry[];
   /** Extra entries merged over the base list. An entry with an existing id adds to that network. */
   extraNetworks?: readonly NetworkEntry[];
-  /** Only use entries of these types, e.g. `["network"]` to ignore cashback and coupon sites. */
+  /**
+   * Only use entries of these types, e.g. `["network"]` to ignore cashback and coupon sites.
+   * Leaving out `"generic"` also turns off the default `utm_medium` check.
+   */
   types?: readonly NetworkType[];
-  /** Network ids to leave out, e.g. `["generic"]`. */
+  /** Network ids to leave out, e.g. `["generic"]`, which also turns off the default `utm_medium` check. */
   excludeNetworks?: readonly string[];
   /** Click-ID parameter names to ignore (case-insensitive), e.g. a name your own store uses for something else. */
   excludeParams?: readonly string[];
@@ -66,7 +69,15 @@ export function createDetector(options: DetectorOptions = {}): Detector {
     }
   }
 
-  const utm = options.utmMediumPattern === undefined ? DEFAULT_UTM_MEDIUM_PATTERN : options.utmMediumPattern;
+  // The built-in utm_medium check belongs to the "generic" group, so it goes when that group is left out.
+  // A pattern passed in `utmMediumPattern` is always used.
+  const genericOn = !excludedNetworks.has("generic") && (!types || types.has("generic"));
+  const utm =
+    options.utmMediumPattern === undefined
+      ? genericOn
+        ? DEFAULT_UTM_MEDIUM_PATTERN
+        : false
+      : options.utmMediumPattern;
   const isOwn = options.isOwnSignal;
 
   function detect(landingUrl: string, referrer?: string | null): ReferralSignal[] {
