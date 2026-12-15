@@ -16,7 +16,8 @@ export const NETWORK_DATA: NetworkData = {
         "sjv.io",
         "pxf.io",
         "ojrq.net"
-      ]
+      ],
+      "source": "https://help.impact.com/brand/what-would-you-like-to-learn-about/platform-features/tracking/set-up-tracking/determine-your-programs-itp-compliance"
     },
     {
       "id": "cj",
@@ -33,7 +34,8 @@ export const NETWORK_DATA: NetworkData = {
         "kqzyfj.com",
         "tkqlhce.com",
         "emjcd.com"
-      ]
+      ],
+      "source": "https://docs.cj.com/docs/click-events"
     },
     {
       "id": "rakuten",
@@ -46,7 +48,8 @@ export const NETWORK_DATA: NetworkData = {
       ],
       "hosts": [
         "linksynergy.com"
-      ]
+      ],
+      "source": "https://rakutenadvertising.com/legal-notices/affiliate-network-policies/"
     },
     {
       "id": "awin",
@@ -56,8 +59,10 @@ export const NETWORK_DATA: NetworkData = {
         "awc"
       ],
       "hosts": [
-        "awin1.com"
-      ]
+        "awin1.com",
+        "tidd.ly"
+      ],
+      "source": "https://help.awin.com/apidocs/generatelink.md"
     },
     {
       "id": "shareasale",
@@ -80,7 +85,8 @@ export const NETWORK_DATA: NetworkData = {
       ],
       "hosts": [
         "prf.hn"
-      ]
+      ],
+      "source": "https://go.partnerize.com/custom-tracking-partners"
     },
     {
       "id": "pepperjam",
@@ -100,7 +106,8 @@ export const NETWORK_DATA: NetworkData = {
       "params": [],
       "hosts": [
         "skimresources.com"
-      ]
+      ],
+      "source": "https://support.skimlinks.com/hc/en-us/articles/360017503317-How-do-I-know-Skimlinks-is-working"
     },
     {
       "id": "sovrn",
@@ -109,7 +116,8 @@ export const NETWORK_DATA: NetworkData = {
       "params": [],
       "hosts": [
         "viglink.com"
-      ]
+      ],
+      "source": "https://developer.sovrn.com/reference/link"
     },
     {
       "id": "flexoffers",
@@ -127,7 +135,8 @@ export const NETWORK_DATA: NetworkData = {
       "params": [],
       "hosts": [
         "rakuten.com"
-      ]
+      ],
+      "source": "https://www.rakuten.com/help/article/how-does-rakuten-work-360002117047"
     },
     {
       "id": "topcashback",
@@ -145,7 +154,8 @@ export const NETWORK_DATA: NetworkData = {
       "params": [],
       "hosts": [
         "befrugal.com"
-      ]
+      ],
+      "source": "https://befrugal.com/help/befrugalrewardsfaq"
     },
     {
       "id": "honey",
@@ -154,7 +164,8 @@ export const NETWORK_DATA: NetworkData = {
       "params": [],
       "hosts": [
         "joinhoney.com"
-      ]
+      ],
+      "source": "https://www.joinhoney.com/terms"
     },
     {
       "id": "capital-one-shopping",
@@ -163,7 +174,8 @@ export const NETWORK_DATA: NetworkData = {
       "params": [],
       "hosts": [
         "capitaloneshopping.com"
-      ]
+      ],
+      "source": "https://capitaloneshopping.com/our-terms/terms-of-service"
     },
     {
       "id": "generic",
