@@ -2,7 +2,7 @@
 
 Detect whether a shopper already arrived through another affiliate, cashback or coupon site, so your browser extension **stands down** instead of overwriting their click.
 
-- Recognises 16 click-ID parameters and 22 redirect/site domains from the large affiliate networks (Impact, CJ, Rakuten, Awin, ShareASale, Partnerize and more) and from well-known cashback and coupon services.
+- Recognises 16 click-ID parameters and 23 redirect/site domains from the large affiliate networks (Impact, CJ, Rakuten, Awin, ShareASale, Partnerize and more) and from well-known cashback and coupon services.
 - The data lives in one JSON file, [`data/networks.json`](data/networks.json), that anyone can extend with a pull request.
 - A configurable stand-down window (24 hours by default) with a small tracker you can back with `chrome.storage`.
 - TypeScript, ESM, zero runtime dependencies. Works in service workers, content scripts and Node 20+.
@@ -38,7 +38,9 @@ shouldStandDown(lastForeignReferralAt, Date.now()); // true for 24 hours after t
 ## A real example: a Manifest V3 background worker
 
 ```ts
-import { StandDownTracker, StoreIndex, type StandDownRecord } from "@victor-studios/affiliate-stand-down";
+import { StandDownTracker, StoreIndex } from "@victor-studios/affiliate-stand-down";
+// Copied from examples/chrome-storage-store.ts in this repository.
+import { chromeStorageStore } from "./chrome-storage-store";
 
 // One record per store, shared across its regional domains.
 const stores = new StoreIndex([
@@ -50,11 +52,7 @@ const tracker = new StandDownTracker({
   windowMs: 24 * 60 * 60 * 1000,
   keyFor: (url) => stores.match(url),
   // Records survive the service worker going to sleep.
-  store: {
-    get: async (key) => (await chrome.storage.local.get(`sd:${key}`))[`sd:${key}`] as StandDownRecord | undefined,
-    set: (key, record) => chrome.storage.local.set({ [`sd:${key}`]: record }),
-    delete: (key) => chrome.storage.local.remove(`sd:${key}`),
-  },
+  store: chromeStorageStore(chrome.storage.local),
   // Don't stand down for the click your own extension just made.
   isOwnSignal: (signal) => signal.kind === "param" && myRecentClickIds.has(signal.value),
 });
@@ -78,6 +76,8 @@ async function maybeActivate(pageUrl: string) {
   // ...activate your link
 }
 ```
+
+The store comes from [`examples/chrome-storage-store.ts`](examples/chrome-storage-store.ts): `chromeStorageStore(area, prefix = "sd:")` returns a `StandDownStore` for `chrome.storage.local` or `chrome.storage.session`, keeping each record under `sd:<key>`. It is typed structurally, so it needs no `@types/chrome`, and [`test/chrome-storage-store.test.ts`](test/chrome-storage-store.test.ts) runs it through `StandDownTracker` with an in-memory fake. It is an example to copy, not part of the published package.
 
 ## API
 

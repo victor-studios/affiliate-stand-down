@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- Awin's short-link domain `tidd.ly` in `data/networks.json`.
+- A `source` documentation link on 11 of the 16 network entries.
+- `examples/chrome-storage-store.ts`: a tested `StandDownStore` for `chrome.storage.local` and `chrome.storage.session`. It is not part of the published package.
+
 ### Fixed
 
 - Leaving out the `generic` entry (`excludeNetworks: ["generic"]`, or `types` without `"generic"`) now also turns off the default `utm_medium` check, as the README describes. A pattern passed as `utmMediumPattern` is still used.
