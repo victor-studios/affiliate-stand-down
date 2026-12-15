@@ -79,13 +79,18 @@ export function normalizeHost(input: string): string | null {
   }
   host = host.toLowerCase().replace(/\.$/, "");
   if (!host) return null;
-  return host.startsWith("www.") ? host.slice(4) : host;
+  // Only strip "www." when a real domain is left, so "www.com" stays as it is.
+  return host.startsWith("www.") && host.indexOf(".", 4) !== -1 ? host.slice(4) : host;
 }
 
 /** True when `host` is `domain` or a subdomain of it. Both must already be normalised. */
 export function hostMatches(host: string, domain: string): boolean {
   return host === domain || host.endsWith(`.${domain}`);
 }
+
+/** Dot-separated labels of letters, digits and inner hyphens, at least two of them. */
+const DOMAIN = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/;
+const IPV4 = /^\d{1,3}(\.\d{1,3}){3}$/;
 
 /**
  * Domains typed one per line or separated by commas/spaces; URLs are reduced to
@@ -96,7 +101,7 @@ export function parseDomainList(input: string): { domains: string[]; invalid: st
   const invalid: string[] = [];
   for (const raw of input.split(/[\s,]+/).filter(Boolean)) {
     const host = normalizeHost(raw);
-    if (host && /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host) && !host.startsWith("-")) {
+    if (host && DOMAIN.test(host) && !IPV4.test(host)) {
       if (!domains.includes(host)) domains.push(host);
     } else {
       invalid.push(raw);

@@ -5,7 +5,7 @@ Detect whether a shopper already arrived through another affiliate, cashback or 
 - Recognises 16 click-ID parameters and 22 redirect/site domains from the large affiliate networks (Impact, CJ, Rakuten, Awin, ShareASale, Partnerize and more) and from well-known cashback and coupon services.
 - The data lives in one JSON file, [`data/networks.json`](data/networks.json), that anyone can extend with a pull request.
 - A configurable stand-down window (24 hours by default) with a small tracker you can back with `chrome.storage`.
-- TypeScript, ESM, zero runtime dependencies. Works in service workers, content scripts and Node 18+.
+- TypeScript, ESM, zero runtime dependencies. Works in service workers, content scripts and Node 20+.
 
 ## Why
 
@@ -96,8 +96,8 @@ async function maybeActivate(pageUrl: string) {
 | --- | --- | --- |
 | `networks` | bundled data | Replace the data entirely. |
 | `extraNetworks` | `[]` | Add entries (or add params/hosts to an existing id). |
-| `types` | all | Keep only `"network"`, `"cashback"`, `"coupon"` and/or `"generic"` entries. |
-| `excludeNetworks` | `[]` | Network ids to leave out, e.g. `["generic"]`. |
+| `types` | all | Keep only `"network"`, `"cashback"`, `"coupon"` and/or `"generic"` entries. Without `"generic"`, the default `utm_medium` check is off too. |
+| `excludeNetworks` | `[]` | Network ids to leave out, e.g. `["generic"]`. Leaving out `generic` also turns off the default `utm_medium` check. |
 | `excludeParams` | `[]` | Parameter names to ignore. |
 | `excludeHosts` | `[]` | Referrer hosts to ignore (subdomains too), e.g. your own redirect domain. |
 | `utmMediumPattern` | `/affiliate\|partner/i` | Pattern for `utm_medium`, or `false` to turn the check off. |
@@ -150,7 +150,7 @@ Missing a network, parameter or redirect domain? See [CONTRIBUTING.md](CONTRIBUT
 
 - It does not read cookies. Networks that track only with a cookie on their own domain, and server-to-server tracking, leave nothing on the landing URL to detect.
 - It cannot see a referrer the browser did not send (`Referrer-Policy: no-referrer`, or app-to-browser hand-offs). Click-ID parameters usually still arrive.
-- `utm_medium=partner` and the generic `clickid`/`affid` parameters can produce false positives. A false positive means you stand down when you did not need to, which is the safe direction. Use `excludeNetworks: ["generic"]` or `utmMediumPattern` if that costs you too much.
+- `utm_medium=partner` and the generic `clickid`/`affid` parameters can produce false positives. A false positive means you stand down when you did not need to, which is the safe direction. Use `excludeNetworks: ["generic"]` (which also turns off the `utm_medium` check) or `utmMediumPattern` if that costs you too much.
 - It is not a compliance certificate. It is the detection half; your extension still has to act on the answer.
 
 ## How it compares
@@ -167,4 +167,4 @@ Bug reports, new networks and corrections are welcome. Start with [CONTRIBUTING.
 
 [MIT](LICENSE) © Victor Studios
 
-Built by [Victor Studios](https://github.com/victor-studios). Extracted from the [YepCodes](https://yepcodes.com) extension, which runs it in production.
+Built by [Victor Studios](https://vstd.io).

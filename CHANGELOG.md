@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Leaving out the `generic` entry (`excludeNetworks: ["generic"]`, or `types` without `"generic"`) now also turns off the default `utm_medium` check, as the README describes. A pattern passed as `utmMediumPattern` is still used.
+- `normalizeHost` no longer turns `www.com` into `com`.
+- `parseDomainList` rejects IP addresses and names with a label that starts or ends with a hyphen.
+- `StoreIndex`: a domain registered again under another store no longer leaves the first store behind in the regional-domain match.
+
+### Changed
+
+- Minimum Node version is 20, the oldest version the tests run on.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added
