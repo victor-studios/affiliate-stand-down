@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "description": "Detect whether a shopper already arrived through another affiliate, cashback or coupon site, so your extension stands down instead of overwriting their click.",
   "license": "MIT",
-  "author": "Victor Studios (https://github.com/victor-studios)",
+  "author": {
+    "name": "Salman Ali (Victor)",
+    "url": "https://vstd.si/salman-ali"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/victor-studios/affiliate-stand-down.git"
