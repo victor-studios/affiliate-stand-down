@@ -1,5 +1,8 @@
 # affiliate-stand-down
 
+[![CI](https://github.com/victor-studios/affiliate-stand-down/actions/workflows/ci.yml/badge.svg)](https://github.com/victor-studios/affiliate-stand-down/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@victor-studios/affiliate-stand-down)](https://www.npmjs.com/package/@victor-studios/affiliate-stand-down)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/victor-studios/affiliate-stand-down/badge)](https://scorecard.dev/viewer/?uri=github.com/victor-studios/affiliate-stand-down)
 
 Detect whether a shopper already arrived through another affiliate, cashback or coupon site, so your browser extension **stands down** instead of overwriting their click.
@@ -160,6 +163,10 @@ Missing a network, parameter or redirect domain? See [CONTRIBUTING.md](CONTRIBUT
 We could not find another open-source library for this. The shopping extensions that implement stand-down (for example Honey, Capital One Shopping, Karma and Rakuten) keep their code and network lists private, so their behaviour can only be observed from outside. Their lists are very likely larger than ours and are maintained by dedicated compliance teams with direct network relationships; ours is small, public and open to correction.
 
 If you only need the brand/domain matching, the [Public Suffix List](https://publicsuffix.org/) based parsers (`tldts`, `psl`) are more complete than the short suffix list built in here.
+
+## Related
+
+[coupon-field-finder](https://github.com/victor-studios/coupon-field-finder) (find the coupon box and order total on a checkout page); [safe-redirect-check](https://github.com/victor-studios/safe-redirect-check) (audit redirect chains and label affiliate hops); [parse-price](https://github.com/victor-studios/parse-price) (parse prices in any locale).
 
 ## Contributing
 
